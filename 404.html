@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>পৃষ্ঠা পাওয়া যায়নি</title>
+</head>
+<body>
+  <main>
+    <h1>পৃষ্ঠা পাওয়া যায়নি</h1>
+    <p>ঠিকানা ভুল হলে মূল সাইটে যেতে নিচের লিংকে চাপুন।</p>
+    <p><a id="home-link" href="/">মূল পৃষ্ঠা</a></p>
+  </main>
+
+  <script>
+    (() => {
+      const path = window.location.pathname;
+      const match = path.match(/^(.*\/)jamia-nagar\/?$/);
+
+      // শুধু ছোট হাতের /jamia-nagar ঠিকানাটি সংশোধন করুন।
+      // অন্য সব অজানা ঠিকানায় সাধারণ 404 বার্তাটি থাকবে।
+      if (match) {
+        const target = new URL(window.location.href);
+        target.pathname = `${match[1]}JAMIA-NAGAR/`;
+        window.location.replace(target.href);
+        return;
+      }
+
+      // GitHub Pages project site-এর repository-পথসহ মূল পৃষ্ঠার লিংক।
+      const base = path.replace(/404\.html$/, "").replace(/\/+$/, "");
+      document.getElementById("home-link").href = `${base}/`;
+    })();
+  </script>
+</body>
+</html>
